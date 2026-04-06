@@ -1,0 +1,32 @@
+general:
+  - id: GEN-002
+    rule: 매직 넘버를 사용하지 않는다. 상수로 선언한다.
+    stacks: [all]
+  - id: GEN-003
+    rule: 에러 핸들링은 발생 지점에서 구체적 예외 타입으로 처리한다. bare except 금지.
+    stacks: [all]
+
+python:
+  - id: PY-001
+    rule: PEP 8 준수. 라인 길이 100자. ruff로 린트/포맷 통합 적용.
+    stacks: [python]
+  - id: PY-003
+    rule: 상수는 ALL_CAPS, 함수/변수는 snake_case, 클래스는 PascalCase.
+    stacks: [python]
+
+stock-screening:
+  - id: SS-001
+    rule: 스크리닝 기준과 인프라(데이터 수집, 평가)를 분리한다. 기준은 train.py에만.
+    stacks: [python, stock]
+  - id: SS-002
+    rule: 수수료(거래 비용)는 백테스트에 항상 포함한다.
+    stacks: [python, stock]
+  - id: SS-003
+    rule: walk-forward 방식으로 평가한다. 매년 리밸런싱, 다년간 슬라이딩 검증.
+    stacks: [python, stock]
+  - id: SS-004
+    rule: 생존자 편향(survivorship bias) 방지. 상장폐지 종목도 데이터에 포함해야 한다.
+    stacks: [python, stock]
+  - id: SS-005
+    rule: autoresearch 실험 횟수 30-50회 제한. 과적합 방지.
+    stacks: [python, stock]
